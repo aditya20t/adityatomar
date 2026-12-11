@@ -26,8 +26,12 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+      # npm ci fails if package-lock.json drifts from package.json, instead of
+      # silently resolving different versions than the ones tested locally.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
       - name: Build
         run: npm run build
       - name: Setup Pages

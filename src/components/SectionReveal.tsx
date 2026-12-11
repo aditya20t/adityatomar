@@ -10,11 +10,11 @@ const SectionReveal: React.FC<SectionRevealProps> = ({ children, className }) =>
     return (
         <motion.div
             className={className}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ 
-                duration: 0.8, 
+                duration: 0.6, 
                 ease: [0.21, 0.47, 0.32, 0.98] // Custom cubic-bezier for a smooth "expensive" feel
             }}
         >
