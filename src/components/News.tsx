@@ -23,7 +23,10 @@ const Prompt: React.FC = () => (
     </span>
 );
 
-/** The activity feed, styled as a terminal log (oldest first, newest next to the prompt). */
+// Newest first. Dates are "YYYY-MM", so string order is date order.
+const sortedNews = [...newsData].sort((a, b) => b.date.localeCompare(a.date));
+
+/** The activity feed, styled as a terminal log. */
 const News: React.FC = () => {
     return (
         <div className="terminal-window">
@@ -37,7 +40,7 @@ const News: React.FC = () => {
             </div>
 
             <ul className="terminal-body">
-                {newsData.map((item, index) => (
+                {sortedNews.map((item, index) => (
                     <motion.li
                         key={item.id}
                         className="terminal-line"
